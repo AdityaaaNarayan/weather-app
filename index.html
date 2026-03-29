@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecasting App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Search Section -->
+        <div class="search-section">
+            <input type="text" id="locationInput" class="location-search" placeholder="Search for a city..." />
+            <button id="searchBtn" class="search-btn">Search</button>
+            <div id="loadingSpinner" class="spinner hidden"></div>
+        </div>
+
+        <!-- Main Weather Section -->
+        <div class="weather-main">
+            <div class="header">
+                <div class="location-info">
+                    <h1>Current weather</h1>
+                    <p id="locationName" class="location-name">Loading location...</p>
+                </div>
+                <p class="time" id="currentTime">--:-- --</p>
+            </div>
+
+            <!-- Temperature Display -->
+            <div class="temp-section">
+                <div class="temp-display">
+                    <div id="weatherIcon" class="weather-icon-emoji">🌤️</div>
+                    <div class="temp-info">
+                        <span class="temperature" id="temperature">--°C</span>
+                        <span class="weather-type" id="weatherType">Loading...</span>
+                    </div>
+                </div>
+                <div class="feels-like">
+                    <span>Feels like</span>
+                    <span class="feels-temp" id="feelsLike">--°</span>
+                </div>
+            </div>
+
+            <!-- Weather Description -->
+            <div class="weather-desc">
+                <p id="weatherDescription">Loading weather description...</p>
+            </div>
+
+            <!-- Weather Metrics -->
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-label">Wind</span>
+                    <span class="metric-value" id="windSpeed">-- km/h</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Humidity</span>
+                    <span class="metric-value" id="humidity">--%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Visibility</span>
+                    <span class="metric-value" id="visibility">-- km</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Pressure</span>
+                    <span class="metric-value" id="pressure">-- mb</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">UV Index</span>
+                    <span class="metric-value" id="uvIndex">--</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Feels Like</span>
+                    <span class="metric-value" id="feelsLikeMetric">--°</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="bottom-section">
+            <!-- Hourly Forecast Section -->
+            <div class="hourly-section">
+                <div class="hourly-header">
+                    <h2>Next 5 Days</h2>
+                </div>
+
+                <!-- Daily Forecast -->
+                <div class="daily-forecast" id="dailyForecast">
+                    <div class="forecast-card-placeholder">Loading forecast...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="overview-section">
+            <h2>Overview</h2>
+            <div class="overview-content">
+                <p id="overviewText">Loading weather overview...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
